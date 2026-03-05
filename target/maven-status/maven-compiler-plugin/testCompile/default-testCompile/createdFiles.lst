@@ -1,0 +1,6 @@
+com\buildsmart\service\AuthServiceTest.class
+com\buildsmart\service\CompanyServiceTest.class
+com\buildsmart\service\UserServiceTest.class
+com\buildsmart\api\AuthIntegrationTest.class
+com\buildsmart\api\UserFlowIntegrationTest.class
+com\buildsmart\service\AdminServiceTest.class

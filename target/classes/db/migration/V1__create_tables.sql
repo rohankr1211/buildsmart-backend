@@ -1,0 +1,29 @@
+CREATE TABLE companies (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    company_name VARCHAR(255) NOT NULL UNIQUE,
+    ceo_email VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL,
+    company_id BIGINT,
+    active BOOLEAN NOT NULL,
+    first_login BOOLEAN NOT NULL,
+    CONSTRAINT fk_users_company FOREIGN KEY (company_id) REFERENCES companies(id)
+);
+
+CREATE TABLE audit_logs (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    action VARCHAR(255) NOT NULL,
+    actor_email VARCHAR(255) NOT NULL,
+    timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    entity_type VARCHAR(255) NOT NULL,
+    entity_id BIGINT,
+    details VARCHAR(2000)
+);
+
